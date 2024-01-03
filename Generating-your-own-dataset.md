@@ -72,7 +72,9 @@ class MyGenerator(Generator):
 
 # Reuse existing classes
 In this case, your dataset files are similar to those of one of the implemented classes (look at [src/dataset/generators](https://github.com/aiim-research/GRETEL/tree/main/src/dataset/generators).
-Thus, you just need to configure the source directory and variables properly. E.g., for molecular datasets:
+Thus, you just need to configure the source directory and variables properly. 
+
+E.g., for molecular datasets:
 ```json  
 {
     "class": "src.dataset.dataset_base.Dataset",
@@ -89,7 +91,9 @@ Thus, you just need to configure the source directory and variables properly. E.
 }
 ```
 
-**NOTE:** As in the case of the new custom *Generator*, also in this case, we kindly suggest being consistent with naming and the caching mechanism. Thus, it is necessary to extend the reference (used) class. E.g., as *BBBP* do with respect to the *MolGenerator* one:
+**NOTE:** As in the case of the new custom *Generator*, also in this case, we kindly suggest being consistent with the naming needed by the caching mechanism. Thus, extending the reference (used) class is necessary even if it is empty.
+
+E.g., as *BBBP* do with respect to the *MolGenerator* one:
 ```python
 from os.path import join
 
