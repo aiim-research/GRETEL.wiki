@@ -1,5 +1,5 @@
 # Extending the Generator
-## Quick Stuff
+## Overview
 Creating your own dataset, in this case, means extending the [Generator](https://github.com/aiim-research/GRETEL/blob/main/src/dataset/generators/base.py) and overriding at least the following abstract methods:
 ```python  
     @abstractmethod
@@ -16,7 +16,7 @@ Note that it is also highly recommended to override the **check_configuration** 
     def check_configuration(self):
         pass
 ```
-## More detailed explanation
+## More details
 The order in which the methods are automatically called is the following:
 1. *check_configuration*
 2. *init*
