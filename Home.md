@@ -1,4 +1,5 @@
-# Prepare the enviroment
+# First steps with GRETEL
+## Prepare the environment
 We suggest proceeding to create a (CONDA) environment in the following way (reffering also to the script launchers/env_install.sh):
 ```
 conda update -n base -c defaults conda -y
@@ -19,7 +20,7 @@ pip install picologging==0.9.2 exmol gensim joblib jsonpickle karateclub matplot
 
 ```
 
-# How to run an experiment
+## How to run an experiment
 The initialization mechanism in GRETEL 2.0 was completely refactored.
 A slightly different logic comes in place with a more robust and flexible mechanism.
 
