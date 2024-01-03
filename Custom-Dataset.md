@@ -23,7 +23,7 @@ The order in which the methods are automatically called is the following:
 
 Meanwhile, the ***generate_dataset***, which is expected to do the *"hard"* job of generating the dataset (by loading or by a process), is not automatically called.
 
-NOTE: It is expected that once the ***init*** is finished, the dataset object will be consistent and ready to be stored by the caching mechanism.
+**NOTE:** It is expected that once the ***init*** is finished, the dataset object will be consistent and ready to be stored by the caching mechanism.
 
 Thus, it is expected to find a call to the *generate_dataset* at the end of the *init* method as follows:
 ```python
