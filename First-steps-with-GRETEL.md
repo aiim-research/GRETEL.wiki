@@ -1,4 +1,4 @@
-# Prepare the enviroment:
+# Prepare the enviroment
 We suggest proceeding to create a (CONDA) environment in the following way (reffering also to the script launchers/env_install.sh):
 ```
 conda update -n base -c defaults conda -y
