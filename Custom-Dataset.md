@@ -18,8 +18,7 @@ Thus, you just need to configure the source directory and variables properly. E.
 }
 ```
 
-**NOTE:** As in the case of the new custom *Generator* also, in this case, we kindly suggest, 
-in order to be consistent with naming and the caching mechanism, to extend the reference (used) class as *BBBP* do with respect to the *MolGenerator* one. E.g.,:
+**NOTE:** As in the case of the new custom *Generator*, also in this case, we kindly suggest being consistent with naming and the caching mechanism. Thus, it is necessary to extend the reference (used) class. E.g., as *BBBP* do with respect to the *MolGenerator* one:
 ```python
 from os.path import join
 
@@ -32,7 +31,6 @@ from src.dataset.generators.mol_gen import MolGenerator
 class BBBP(MolGenerator):
     pass
 ```
-
 
 
 ## Extending the base Generator
