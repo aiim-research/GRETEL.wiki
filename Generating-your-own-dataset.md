@@ -1,4 +1,4 @@
-In order to generate your own dataset, there are two possible (yet overlapping) cases:
+To generate your own dataset, there are two possible (partially overlapping) cases:
 * [Extending the base Generator](#extending-the-base-generator)
 * [Reuse existing classes](#reuse-existing-classes)
 
