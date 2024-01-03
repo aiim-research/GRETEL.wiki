@@ -18,6 +18,23 @@ Thus, you just need to configure the source directory and variables properly. E.
 }
 ```
 
+**NOTE:** As in the case of the new custom *Generator* also, in this case, we kindly suggest, 
+in order to be consistent with naming and the caching mechanism, to extend the reference (used) class as *BBBP* do with respect to the *MolGenerator* one. E.g.,:
+```python
+from os.path import join
+
+from src.dataset.generators.mol_gen import MolGenerator
+
+# dummy class for BBBP dataset
+# important parameters
+#     "data_file_name": "BBBP.csv"
+#     "data_label_name": "p_np"
+class BBBP(MolGenerator):
+    pass
+```
+
+
+
 ## Extending the base Generator
 ### Overview
 Creating your own dataset, in this case, means extending the [Generator](https://github.com/aiim-research/GRETEL/blob/main/src/dataset/generators/base.py) and overriding at least the following abstract methods:
