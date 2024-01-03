@@ -7,9 +7,9 @@ conda create -n GRTL python=3.9 -y
 ```
 
 Activate the created env:
-```
-conda activate GRTL
 ```bash
+conda activate GRTL
+```
 
 Install with pip Pytorch at first and then the other dependencies:
 
