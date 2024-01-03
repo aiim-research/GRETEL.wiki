@@ -5,7 +5,7 @@ Creating your own dataset, in this case, means extending the [Generator](https:/
 from src.dataset.generators.base import Generator
 from src.dataset.instances.graph import GraphInstance
 
-class MolGenerator(Generator):
+class MyGenerator(Generator):
     def init(self):  
         pass
     
