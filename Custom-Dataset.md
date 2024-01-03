@@ -26,7 +26,13 @@ Meanwhile, the ***generate_dataset***, which is expected to do the *"hard"* job 
 NOTE: It is expected that once the ***init*** is finished, the dataset is consistent and ready to be stored by the caching mechanism. 
 Thus, it is expected to find a call to the *generate_dataset* at the end of the *init* method as follows:
 ```python
-    def check_configuration(self):
-        pass
+    def init(self):
+        self.my_parameter_0 = self.local_config['parameters']['my_parameter_0']
+        .
+        .
+        .
+        self.my_parameter_j = self.local_config['parameters']['my_parameter_j']
+
+        self.generate_dataset()
 ```
 
