@@ -2,11 +2,13 @@
 ## Overview
 Creating your own dataset, in this case, means extending the [Generator](https://github.com/aiim-research/GRETEL/blob/main/src/dataset/generators/base.py) and overriding at least the following abstract methods:
 ```python  
-    @abstractmethod
+from src.dataset.generators.base import Generator
+from src.dataset.instances.graph import GraphInstance
+
+class MolGenerator(Generator):
     def init(self):  
         pass
     
-    @abstractmethod
     def generate_dataset(self):
         pass
 ```
