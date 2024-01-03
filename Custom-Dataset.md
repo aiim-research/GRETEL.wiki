@@ -1,11 +1,7 @@
 # Extending the Generator
 ## Quick Stuff
 Creating your own dataset, in this case, means extending the [Generator](https://github.com/aiim-research/GRETEL/blob/main/src/dataset/generators/base.py) and overriding at least the following abstract methods:
-```python
-    @abstractmethod
-    def get_num_instances(self):
-        pass
-    
+```python  
     @abstractmethod
     def init(self):  
         pass
