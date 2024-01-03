@@ -1,36 +1,4 @@
 # Creating/Loading your own dataset
-## Reuse existing classes
-In this case, your dataset files are similar to those of one of the implemented classes (look at [src/dataset/generators](https://github.com/aiim-research/GRETEL/tree/main/src/dataset/generators).
-Thus, you just need to configure the source directory and variables properly. E.g., for molecular datasets:
-```json  
-{
-    "class": "src.dataset.dataset_base.Dataset",
-    "parameters": {
-        "generator": {
-            "class": "src.dataset.generators.bbbp.BBBP",
-            "parameters": {
-                "data_dir": "data/datasets/bbbp/",
-                "data_file_name": "BBBP.csv",
-                "data_label_name": "p_np"
-            }
-        }
-    }
-}
-```
-
-**NOTE:** As in the case of the new custom *Generator*, also in this case, we kindly suggest being consistent with naming and the caching mechanism. Thus, it is necessary to extend the reference (used) class. E.g., as *BBBP* do with respect to the *MolGenerator* one:
-```python
-from os.path import join
-
-from src.dataset.generators.mol_gen import MolGenerator
-
-# dummy class for BBBP dataset
-# important parameters
-#     "data_file_name": "BBBP.csv"
-#     "data_label_name": "p_np"
-class BBBP(MolGenerator):
-    pass
-```
 
 
 ## Extending the base Generator
@@ -98,4 +66,37 @@ class MyGenerator(Generator):
     
     def generate_dataset(self):
         pass
+```
+
+## Reuse existing classes
+In this case, your dataset files are similar to those of one of the implemented classes (look at [src/dataset/generators](https://github.com/aiim-research/GRETEL/tree/main/src/dataset/generators).
+Thus, you just need to configure the source directory and variables properly. E.g., for molecular datasets:
+```json  
+{
+    "class": "src.dataset.dataset_base.Dataset",
+    "parameters": {
+        "generator": {
+            "class": "src.dataset.generators.bbbp.BBBP",
+            "parameters": {
+                "data_dir": "data/datasets/bbbp/",
+                "data_file_name": "BBBP.csv",
+                "data_label_name": "p_np"
+            }
+        }
+    }
+}
+```
+
+**NOTE:** As in the case of the new custom *Generator*, also in this case, we kindly suggest being consistent with naming and the caching mechanism. Thus, it is necessary to extend the reference (used) class. E.g., as *BBBP* do with respect to the *MolGenerator* one:
+```python
+from os.path import join
+
+from src.dataset.generators.mol_gen import MolGenerator
+
+# dummy class for BBBP dataset
+# important parameters
+#     "data_file_name": "BBBP.csv"
+#     "data_label_name": "p_np"
+class BBBP(MolGenerator):
+    pass
 ```
