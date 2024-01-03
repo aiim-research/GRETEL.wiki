@@ -1,3 +1,6 @@
+In order to generate your own dataset, there are two possible (yet overlapping) cases:
+* [Extending the base Generator](#extending-the-base-generator)
+* [Reuse existing classes](#reuse-existing-classes)
 
 
 # Extending the base Generator
