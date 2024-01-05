@@ -7,4 +7,4 @@
 
 # Generator
 
-# Manipulators
+# Manipulator
