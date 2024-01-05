@@ -11,7 +11,7 @@ Activate the created env:
 conda activate GRTL
 ```
 
-Install with pip Pytorch at first and then the other dependencies (MPS support is not yet tested; CUDA support is tested but not widely; thus, CPU support remains the safest choice.):
+Install with pip Pytorch at first and then the other dependencies (MPS support is not yet tested; CUDA support is tested but not widely; thus, CPU support remains the safest choice):
 
 ```console
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
