@@ -1,6 +1,6 @@
 To generate your own dataset, there are two possible (partially overlapping) cases:
 * [Extending the base Generator](#extending-the-base-generator)
-* [Reuse existing classes](#reuse-existing-classes)
+* [Reuse/adapting existing Generator](#reuse-existing-classes)
 
 
 # Extending the base Generator
@@ -70,7 +70,7 @@ class MyGenerator(Generator):
         pass
 ```
 
-# Reuse existing classes
+# Reuse/Adapting existing Generator
 In this case, your dataset files are similar to those of one of the implemented classes (look at [src/dataset/generators](https://github.com/aiim-research/GRETEL/tree/main/src/dataset/generators).
 Thus, you just need to configure the source directory and variables properly. 
 
