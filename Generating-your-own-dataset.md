@@ -106,3 +106,5 @@ from src.dataset.generators.mol_gen import MolGenerator
 class BBBP(MolGenerator):
     pass
 ```
+
+# Managing Attributed Graph
