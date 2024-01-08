@@ -50,7 +50,9 @@ The dataset workflow is defined by the following steps:
 > a. load the dataset in memory as it is;
 2. if the dataset is not available:
 > a. use the defined Generator to generate the dataset;
-> b. apply all the manipulators (they can be more than one) on the freshly generated dataset;
+
+> b. apply all the manipulators (there can be more than one) on the freshly generated dataset;
+
 > c. store the dataset on disk for future use;
 
 
