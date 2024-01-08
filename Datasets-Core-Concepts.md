@@ -44,7 +44,7 @@ Will be different from the following one because, in the latter case, the node's
     } 
 }
 ```
-## Workflow
+## Dataset Generation/Load Workflow
 The dataset workflow is defined by the following steps:
 1. if the dataset is ready-available (previously generated, manipulated, and stored):
      1. load the dataset in memory as it is;
@@ -52,7 +52,6 @@ The dataset workflow is defined by the following steps:
      1. use the defined Generator to generate the dataset;
      2. apply all the manipulators (there can be more than one) on the freshly generated dataset;
      3. store the dataset on disk for future use;
-
 
 # Generator
 
