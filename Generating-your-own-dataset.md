@@ -78,7 +78,7 @@ class MyGenerator(Generator):
         pass
 ```
 
-## Managing Attributed Graph
+## Dealing with Attributed Graph
 
 
 
