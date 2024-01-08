@@ -23,7 +23,7 @@ For example, suppose we have two features for each node: the first feature repre
 
 The purpose of the maps is to provide a mechanism that is able not to miss the semantics of the features. This might be crucial when, e.g., an explainer needs to know which feature he is interested in. For example, in which position is the *degree* of the node stored?
 
-The maps must be initialised once for all the instances at the Dataset level. The map initialization is typically done in the *init* method of the generator (look at [Generating-your-own-dataset/#more-details](Generating-your-own-dataset/#more-details)). 
+The maps must be initialised once for all at the Dataset level. The map initialization is typically done in the *init* method of the generator (look at [Generating-your-own-dataset/#more-details](Generating-your-own-dataset/#more-details)). 
 
 # Dataset
 The *Dataset* class defines all the fundamental mechanisms necessary to *Generate*, *Manipulate*, *Write* and *Load* a dataset.
