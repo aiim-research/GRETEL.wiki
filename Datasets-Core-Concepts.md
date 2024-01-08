@@ -13,6 +13,7 @@
 
 **Notes:**
 * ***The number of the features must be constant even if they are not used by all the nodes/edges/graphs.***
+* *** To better understand the features' mechanism, please also look at [#features-maps](#features-maps)
 
 # Dataset
 The *Dataset* class defines all the fundamental mechanisms necessary to *Generate*, *Manipulate*, *Write* and *Load* a dataset.
