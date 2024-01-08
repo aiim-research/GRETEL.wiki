@@ -54,6 +54,6 @@ The dataset workflow is defined by the following steps:
      3. store the dataset on disk for future use;
 
 # Generator
-Please take a look at the dedicated page: [wiki/Generating-your-own-dataset](wiki/Generating-your-own-dataset)
+Please take a look at the [Generating-your-own-dataset](Generating-your-own-dataset) page.
 
 # Manipulator
