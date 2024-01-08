@@ -78,6 +78,14 @@ class MyGenerator(Generator):
         pass
 ```
 
+## Managing Attributed Graph
+
+
+
+
+***
+
+
 # Reuse/Adapting existing Generator
 In this case, your dataset files are similar to those of one of the implemented classes (look at [src/dataset/generators](https://github.com/aiim-research/GRETEL/tree/main/src/dataset/generators).
 Thus, you just need to configure the source directory and variables properly. 
@@ -114,5 +122,3 @@ from src.dataset.generators.mol_gen import MolGenerator
 class BBBP(MolGenerator):
     pass
 ```
-
-# Managing Attributed Graph
