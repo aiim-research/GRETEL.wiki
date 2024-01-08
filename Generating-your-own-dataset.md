@@ -78,18 +78,28 @@ class MyGenerator(Generator):
     def init(self):
         self.my_parameter_0 = self.local_config['parameters']['my_parameter_0']
         .
-        .
-        .
         self.my_parameter_j = self.local_config['parameters']['my_parameter_j']
 
-        self.dataset.node_features_map = my_freshly_created-loaded_node_features_map
-        self.dataset.edge_features_map = my_freshly_created-loaded_edge_features_map
-        self.dataset.graph_features_map = my_freshly_created-loaded_graph_features_map
+        self.dataset.node_features_map = my_freshly_created-loaded_node_features_map # e.g., {"degree":0, "betweenness":1}
+        # not used in this example:  self.dataset.edge_features_map = my_freshly_created-loaded_edge_features_map 
+        # not used in this example:  self.dataset.graph_features_map = my_freshly_created-loaded_graph_features_map
 
         self.generate_dataset()
     
     def generate_dataset(self):
-        pass
+        .
+        .
+        # The following code is just a sketch
+        for i in nodes: #pseudo-code
+            X[i] = load_nodes_features_of_node_i(i)
+        .
+        .
+        g = GraphInstance(id=id, 
+                        label=int(label), 
+                        data=A, 
+                        node_features=X,
+                        dataset=self.dataset)
+        self.dataset.instances.append(g)
 ```
 
 
