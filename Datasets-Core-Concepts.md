@@ -13,7 +13,14 @@
 
 **Notes:**
 * ***The number of the features must be constant even if they are not used by all the nodes/edges/graphs.***
-* ***The node_features,edge_feater, and graph_feature maps must be initialised once for all the instances at the Dataset level. The maps initialisation is typically done in the *init* method of the generator (look at [Generating-your-own-dataset/#more-details](Generating-your-own-dataset/#more-details)). Each map contains the semantics of each indexed attribute and respective index in the matrix/vector; for example, in the case of node attributes a possible naive map can be: {"degree":0, "betweenness":1}***
+### Features' Maps
+The node_features, edge_features, and graph_feature maps contain the semantics of each indexed feature and respective index in the matrix/vector. 
+
+For example, suppose we have two features for each node: the first feature represents the *degree* centrality of the node, and the second represents the node's *betweenness* centrality. Then the map that we need to create must be (: {"degree":0, "betweenness":1}.
+
+The purpose of the maps is to provide a mechanism that is able not to miss the semantics of the features. This might be crucial when, e.g., an explainer needs to know which feature he is interested in. For example, in which position is the *degree* of the node stored?
+
+The maps must be initialised once for all the instances at the Dataset level. The map initialization is typically done in the *init* method of the generator (look at [Generating-your-own-dataset/#more-details](Generating-your-own-dataset/#more-details)). 
 
 # Dataset
 The *Dataset* class defines all the fundamental mechanisms necessary to *Generate*, *Manipulate*, *Write* and *Load* a dataset.
