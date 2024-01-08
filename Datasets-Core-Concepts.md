@@ -9,7 +9,7 @@
 * *node_features* is an $n \times d$ matrix where $d$ is the number of node features;
 * *edge_features* is an $e \times f$ matrix where $e$ is the number of edges and $f$ is the number of edge features;
 * *edge_weights* is an $n \times n$ matrix containing the weight of each edge (i.e., it is the weighted adjacency matrix);
-* *graph_features* is a vector of size $1 \times g$ that contains the *"global"* attribute of the graph. E.g., the diameter of it.
+* *graph_features* is a vector of size $1 \times g$ that contains the *"global"* attribute of the graph. E.g., the *diameter*.
 
 Note that all the features must be constant even if they are not used by all the nodes/edges/graphs.
 
