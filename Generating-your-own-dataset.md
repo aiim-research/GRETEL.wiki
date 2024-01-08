@@ -41,9 +41,9 @@ Thus, it is expected to find a call to the *generate_dataset* at the end of the 
         .
         self.my_parameter_j = self.local_config['parameters']['my_parameter_j']
 
-        self.dataset.node_features_map = my_freshly_created_node_features_map
-        self.dataset.edge_features_map = my_freshly_created_edge_features_map
-        self.dataset.graph_features_map = my_freshly_created_graph_features_map
+        self.dataset.node_features_map = my_freshly_created-loaded_node_features_map
+        self.dataset.edge_features_map = my_freshly_created-loaded_edge_features_map
+        self.dataset.graph_features_map = my_freshly_created-loaded_graph_features_map
 
         self.generate_dataset()
 ```
@@ -68,9 +68,9 @@ class MyGenerator(Generator):
         .
         self.my_parameter_j = self.local_config['parameters']['my_parameter_j']
 
-        self.dataset.node_features_map = my_freshly_created_node_features_map
-        self.dataset.edge_features_map = my_freshly_created_edge_features_map
-        self.dataset.graph_features_map = my_freshly_created_graph_features_map
+        self.dataset.node_features_map = my_freshly_created-loaded_node_features_map
+        self.dataset.edge_features_map = my_freshly_created-loaded_edge_features_map
+        self.dataset.graph_features_map = my_freshly_created-loaded_graph_features_map
 
         self.generate_dataset()
     
