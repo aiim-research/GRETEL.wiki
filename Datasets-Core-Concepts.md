@@ -13,17 +13,6 @@
 
 **Notes:**
 * ***The number of the features must be constant even if they are not used by all the nodes/edges/graphs.***
-### Features' Maps
-The node_features, edge_features, and graph_feature maps contain the semantics of each indexed feature and respective index in the matrix/vector. 
-
-For example, suppose we have two features for each node: the first feature represents the *degree* centrality of the node, and the second represents the node's *betweenness* centrality. Then, the map that we need to create must be: 
-```json 
-{"degree":0, "betweenness":1}
-```
-
-The purpose of the maps is to provide a mechanism that is able not to miss the semantics of the features. This might be crucial when, e.g., an explainer needs to know which feature he is interested in. For example, in which position is the *degree* of the node stored?
-
-The maps must be initialised once for all at the Dataset level. The map initialization is typically done in the *init* method of the generator (look at [Generating-your-own-dataset/#more-details](Generating-your-own-dataset/#more-details)). 
 
 # Dataset
 The *Dataset* class defines all the fundamental mechanisms necessary to *Generate*, *Manipulate*, *Write* and *Load* a dataset.
@@ -62,6 +51,18 @@ The dataset workflow is defined by the following steps:
      1. use the defined Generator to generate the dataset;
      2. apply all the manipulators (there can be more than one) on the freshly generated dataset;
      3. store the dataset on disk for future use;
+
+## Features' Maps
+The node_features, edge_features, and graph_feature maps contain the semantics of each indexed feature and respective index in the matrix/vector. 
+
+For example, suppose we have two features for each node: the first feature represents the *degree* centrality of the node, and the second represents the node's *betweenness* centrality. Then, the map that we need to create must be: 
+```json 
+{"degree":0, "betweenness":1}
+```
+
+The purpose of the maps is to provide a mechanism that is able not to miss the semantics of the features. This might be crucial when, e.g., an explainer needs to know which feature he is interested in. For example, in which position is the *degree* of the node stored?
+
+The maps must be initialised once for all at the Dataset level. The map initialization is typically done in the *init* method of the generator (look at [Generating-your-own-dataset/#more-details](Generating-your-own-dataset/#more-details)). 
 
 # Generator
 Please take a look at the [Generating-your-own-dataset](Generating-your-own-dataset) page.
