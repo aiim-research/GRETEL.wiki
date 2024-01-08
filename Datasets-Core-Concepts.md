@@ -13,7 +13,7 @@
 
 **Notes:**
 * ***The number of the features must be constant even if they are not used by all the nodes/edges/graphs.***
-* ***The node_features,edge_feater, and graph_feature maps must be initialised once for all the instances at the Dataset level.***
+* ***The node_features,edge_feater, and graph_feature maps must be initialised once for all the instances at the Dataset level. The maps initialisation is typically done in the *init* method of the generator (look at [Generating-your-own-dataset/#more-details](Generating-your-own-dataset/#more-details))***
 
 # Dataset
 The *Dataset* class defines all the fundamental mechanisms necessary to *Generate*, *Manipulate*, *Write* and *Load* a dataset.
