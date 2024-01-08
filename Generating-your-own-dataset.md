@@ -30,7 +30,7 @@ The order in which the methods are automatically called is the following:
 
 Meanwhile, the ***generate_dataset***, which is expected to do the *"hard"* job of generating the dataset (by loading or by a process), is not automatically called.
 
-**NOTE:** It is expected that once the ***init*** is finished, the dataset object will be consistent and ready to be stored by the caching mechanism.
+**NOTE:** It is expected that once the ***init*** is finished, the dataset object will be consistent and ready to be stored by the caching mechanism. This will imply that the dataset's *maps* must also be initialized in the case your dataset has attributes (nodes and/or edges ones).
 
 Thus, it is expected to find a call to the *generate_dataset* at the end of the *init* method as follows:
 ```python
@@ -40,6 +40,9 @@ Thus, it is expected to find a call to the *generate_dataset* at the end of the 
         .
         .
         self.my_parameter_j = self.local_config['parameters']['my_parameter_j']
+
+        self.dataset.node_features_map = my_freshly_created_node_features_map
+        self.dataset.edge_features_map = my_freshly_created_edge_features_map
 
         self.generate_dataset()
 ```
