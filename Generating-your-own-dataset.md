@@ -67,6 +67,13 @@ class MyGenerator(Generator):
 ```
 
 ## Dealing with Attributed Graph
+As explained before, in order to deal with an attributed graph, it is necessary to perform two fundamental steps:
+1. initialize the features map;
+2. load or generate the features for all the instances.
+
+The following code snippet will show the initialization concept in the init for the node_features map. 
+Then, in the generate_dataset method, the necessary steps to create the $n \times d$ nodes/features matrix where $d$ is the number of node features and $n$ is the number of nodes are shown. Finally, the node features matrix X is passed at the creation time of the graph instance g.
+
 ```python  
 from src.dataset.generators.base import Generator
 from src.dataset.instances.graph import GraphInstance
