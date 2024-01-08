@@ -11,7 +11,7 @@
 * *edge_weights* is an $n \times n$ matrix containing the weight of each edge (i.e., it is the weighted adjacency matrix);
 * *graph_features* is a vector of size $1 \times g$ that contains the *"global"* attribute of the graph. E.g., the *diameter*.
 
-### Notes:
+**Notes:**
 * ***The number of the features must be constant even if they are not used by all the nodes/edges/graphs.***
 * ***The node_features,edge_feater, and graph_feature maps must be initialised once for all the instances at Dataset level.***
 
