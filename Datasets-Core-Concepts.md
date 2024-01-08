@@ -68,4 +68,4 @@ The maps must be initialised once for all at the Dataset level. The map initiali
 # Generator
 Please take a look at the [Generating-your-own-dataset](Generating-your-own-dataset) page.
 
-# Manipulator
+# Manipulator (TODO)
