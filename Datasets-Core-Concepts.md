@@ -17,7 +17,9 @@
 The node_features, edge_features, and graph_feature maps contain the semantics of each indexed feature and respective index in the matrix/vector. 
 
 For example, suppose we have two features for each node: the first feature represents the *degree* centrality of the node, and the second represents the node's *betweenness* centrality. Then, the map that we need to create must be: 
-```json {"degree":0, "betweenness":1}```
+```json 
+{"degree":0, "betweenness":1}
+```
 
 The purpose of the maps is to provide a mechanism that is able not to miss the semantics of the features. This might be crucial when, e.g., an explainer needs to know which feature he is interested in. For example, in which position is the *degree* of the node stored?
 
