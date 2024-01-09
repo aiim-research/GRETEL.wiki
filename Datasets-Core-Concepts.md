@@ -72,7 +72,7 @@ Please take a look at the [Generating-your-own-dataset](Generating-your-own-data
 The manipulators are automatically applied to the dataset once it is created by the *Generator*.
 If you want to create a custom manipulator, you need to extend the *BaseManipulator* and override one (or more) of the following methods.
 Each overridden method needs to return a map containing the attribute's name and its value (scalar) for the passed input instance. The *BaseManipulator* implementation takes care of adding the new attributes both to the instance and to the dataset's maps.
-```json 
+```python 
     def node_info(self, instance):
         return {}
     
