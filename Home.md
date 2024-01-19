@@ -1,5 +1,26 @@
 # First steps with GRETEL
-## Prepare the environment
+## Quick start with the docker image
+The easiest way to get Gretel up and running with all the dependencies is to pull the development Docker image available in [Docker Hub](https://hub.docker.com/):
+
+```
+docker pull gretelxai/gretel:latest
+```
+
+The image is based on `tensorflow/tensorflow:latest-gpu` and it's GPU ready. In order to setup the container we recommend you to run:
+
+```
+docker-compose run gretel
+```
+
+For simplicity we provide several **makefile** rules for easy interaction with the Docker interface:
+
+ * `make docker` - builds the development image from scratch
+ * `make pull` - pull the development image
+ * `make push` - push the development image
+ * `make demo` - run the demo in the development image.
+
+
+## Prepare Local the environment
 We suggest proceeding to create a (CONDA) environment in the following way (referring also to the script launchers/env_install.sh):
 ```console
 conda update -n base -c defaults conda -y
