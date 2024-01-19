@@ -1,9 +1,9 @@
 # First steps with GRETEL
 ## Quick start with the docker image
-The easiest way to get Gretel up and running with all the dependencies is to pull the development Docker image available in [Docker Hub](https://hub.docker.com/):
+The easiest way to get Gretel up and running with all the dependencies is to pull the development Docker image available in [Docker Hub](https://hub.docker.com/r/gretelxai/gretel/tags):
 
 ```
-docker pull gretelxai/gretel:latest
+docker pull gretelxai/gretel:dev-latest
 ```
 
 ```
