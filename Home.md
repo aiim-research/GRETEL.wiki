@@ -12,6 +12,8 @@ The image is based on `tensorflow/tensorflow:latest-gpu` and it's GPU ready. In 
 docker-compose run gretel
 ```
 
+* pytorch/pytorch:2.1.0-cuda11.8-cudnn8-devel
+
 For simplicity we provide several **makefile** rules for easy interaction with the Docker interface:
 
  * `make docker` - builds the development image from scratch
