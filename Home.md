@@ -6,20 +6,13 @@ The easiest way to get Gretel up and running with all the dependencies is to pul
 docker pull gretelxai/gretel:latest
 ```
 
-The image is based on `tensorflow/tensorflow:latest-gpu` and it's GPU ready. In order to setup the container we recommend you to run:
-
 ```
 docker-compose run gretel
 ```
 
 * pytorch/pytorch:2.1.0-cuda11.8-cudnn8-devel
 
-For simplicity we provide several **makefile** rules for easy interaction with the Docker interface:
 
- * `make docker` - builds the development image from scratch
- * `make pull` - pull the development image
- * `make push` - push the development image
- * `make demo` - run the demo in the development image.
 
 
 ## Prepare Local the environment
