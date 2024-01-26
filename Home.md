@@ -5,14 +5,22 @@ The easiest way to get Gretel up and running with all the dependencies is to pul
 ```
 docker pull gretelxai/gretel:dev-latest
 ```
+or
+```
+docker pull gretelxai/gretel:gpu-latest
+```
+
+And then run the docker image
 
 ```
-docker-compose run gretel
+docker run --rm -it gretelxai/gretel:tag-latest
 ```
 
-* pytorch/pytorch:2.1.0-cuda11.8-cudnn8-devel
+To achieve a full development scenario we recommend to first clone the gretel repo and then bind one of the docker images to the local file system copy of the gretel repo.
 
-
+```
+docker run --rm -it -v full_path_to_local_repo_folder:/home/scientist/gretel gretelxai/gretel:tag-latest
+```
 
 
 ## Prepare Local the environment
