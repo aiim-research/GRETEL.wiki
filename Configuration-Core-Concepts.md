@@ -1,1 +1,2 @@
-Lorem Ipsum
+![Classes Involved in Dataset generation](https://raw.githubusercontent.com/aiim-research/GRETEL/main/examples/img/diagram/Configuration.svg)
+<p align="center" ><strong>Figure 1:</strong>A high-level overview of a configuration.</p>
