@@ -183,7 +183,9 @@ Then, the set of triplets $T$ as the cartesian product between  $DO \times E$ is
 
 Finally, the evaluation will be performed accordingly to the following schema $\forall_{t \in T} \forall_{m \in M}: evaluate(t,m);$. 
 
-Note that this built-in feature allows you to perform all the needed experiments in a compact way without losing the possibility of detailed controls. Note that in case of incompatibility among some do-pair and certain explainers (e.g., specialized datasets/domains/explainers), splitting the configuration into two different ones is suggested. Keep in mind that if the scope is the same, all the results will be available in the same folder. Look also to the compose mechanism for a more robust organization of them.
+Note that this built-in feature allows you to perform all the needed experiments in a compact way without losing the possibility of detailed controls. 
+Moreover, splitting the configuration into two different ones is suggested in case of incompatibility among some do-pair and certain explainers (e.g., specialized datasets/domains/explainers). 
+Keep in mind that if the scope is the same, all the results will be available in the same folder. Look also to the compose mechanism for a more robust and compact organization of configurations.
 
 ## Compose mechanism
 TODO
