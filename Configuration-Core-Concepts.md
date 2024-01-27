@@ -54,16 +54,26 @@ Note also that the logic of the **evaluation_metrics and store_paths** sections 
 ## explainers section
 
 ## evaluation_metrics section
+This section contains just a list of metrics that will be used at evaluation time. It is worth noticing, as previously stated, that this part of GRETEL is inherited from V1 and has not been updated yet; for this reason, it is not aligned with the current configuration philosophy.
+
+Here is the full list of the currently implemented metrics as reported in the snippet available in the [config/snippets](https://raw.githubusercontent.com/aiim-research/GRETEL/main/config/snippets/default_metrics.json) folder:
+
 ```json
- "evaluation_metrics": [
-        {"name": "runtime", "parameters": {}},
-        {"name": "graph_edit_distance", "parameters": {}},
-        {"name": "oracle_calls", "parameters": {}},
-        {"name": "correctness", "parameters": {}}
-    ],
+ {"evaluation_metrics": [ 
+    {"name": "runtime", "parameters": {}},
+    {"name": "graph_edit_distance", "parameters": {}},
+    {"name": "oracle_calls", "parameters": {}},
+    {"name": "correctness", "parameters": {}},
+    {"name": "sparsity", "parameters": {}},
+    {"name": "fidelity", "parameters": {}},
+    {"name": "oracle_accuracy", "parameters": {}}
+ ]}
 ```
 
+
 ## store_paths section
+
+
 
 
 ## Relationships among Sections
