@@ -3,8 +3,8 @@
 
 A Configuration is a JSON/JSONC file that defines the main components GRETEL must use, as depicted in the figure above.
 The components that must be used are declared through the following mandatory sections:
-* [experiment](#experiment-section)
-* [do-pairs](#do-pairs-section)
+* [experiment] (#experiment-section)
+* [do-pairs] (#do-pairs-section)
 * [explainers] (#explainers-section)
 * [evaluation_metrics] (#evaluation_metrics-section)
 * [store_paths] (#store_paths-section)
