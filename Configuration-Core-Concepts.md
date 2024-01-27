@@ -159,7 +159,7 @@ Here is the full list of the currently implemented metrics as reported in the sn
 ```
 
 ## store_paths section
-This section contains the declarations of the paths that will be used by the framework. The declared names, such as *dataset_store_path*,  are fixed, but their values can be customized. Note that those paths are mainly the store paths the cache mechanism uses since each imported dataset can declare its own source folder. It is worth noticing that *log_store_path* will be produced the logs of the runtime (stdout), and in *output_store_path* will be stored the results of the evaluation (it might be important to take notes of this folder for the analysts of the results). It follows the default snippet also available [config/snippets/default_store_paths.json](https://github.com/aiim-research/GRETEL/blob/main/config/snippets/default_store_paths.json):
+This section contains the declarations of the paths that will be used by the framework. The declared names, such as *dataset_store_path*,  are fixed, but their values can be customized. Note that those paths are mainly the store paths the cache mechanism uses since each imported dataset can declare its own source folder. It is worth noticing that *log_store_path* contains the logs produced at the runtime (stdout), and the *output_store_path* store the results of the evaluation (it might be important to take notes of this folder for the analysts of the results). It follows the default snippet also available [config/snippets/default_store_paths.json](https://github.com/aiim-research/GRETEL/blob/main/config/snippets/default_store_paths.json):
 
 ```json
  "store_paths": [
@@ -178,7 +178,9 @@ The two main ones are the relationships that exist between do-pairs and the expl
 Let's start discussing the relationships by formally defining the involved objects:
 
 Let be $DO$, the set of the do-pairs, and let be $E$, the set of the explainers, while $M$ will be the set of evaluation metrics.
-In memory will be created the set of triplets $T$ defined as the cartesian product between  $DO \times E$. The evaluation will be performed accordingly to the following schema $\forall t \in T \forall m in M$. Note that this built-in feature allows you to perform all the needed experiments in a compact way without losing the possibility of detailed controls. Note that in case of incompatibility among some do-pair and certain explainers (e.g., specialized datasets/domains/explainers), splitting the configuration into two different ones is suggested. Keep in mind that if the scope is the same, all the results will be available in the same folder. Look also to the compose mechanism for a more robust organization of them.
+In memory will be created the set of triplets $T$ defined as the cartesian product between  $DO \times E$. The evaluation will be performed accordingly to the following schema $\forall_{t \in T} \forall_{m \in M}: evaluate(t,m);$. 
+
+Note that this built-in feature allows you to perform all the needed experiments in a compact way without losing the possibility of detailed controls. Note that in case of incompatibility among some do-pair and certain explainers (e.g., specialized datasets/domains/explainers), splitting the configuration into two different ones is suggested. Keep in mind that if the scope is the same, all the results will be available in the same folder. Look also to the compose mechanism for a more robust organization of them.
 
 ## Compose mechanism
 TODO
