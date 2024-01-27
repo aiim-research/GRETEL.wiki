@@ -62,7 +62,7 @@ GRETEL v2 configuration mechanism enables the configuration and the instantiatio
 Note that the class is its full name, including all its packages.
 
 ## experiment section
-The experiment section is needed to declare some global variables as the *scope* and special mechanisms that we will discuss later. The scope will be used to group (in the same folder) the results that come from different runs and configurations. If they results share the same scope, they live in the same directory in the declared *output_store_path*.
+The experiment section is needed to declare some global variables as the *scope* and special mechanisms (as the propagate one) that we will discuss later. The scope will be used to group (in the same folder) the results that come from different runs and configurations. If the results share the same scope, they live in the same directory in the declared *output_store_path*.
 
 ```json
 "experiment": {
@@ -70,14 +70,15 @@ The experiment section is needed to declare some global variables as the *scope*
         "parameters": {
             "lock_release_tout":120,
             "propagate":[
-                {"in_sections" : ["explainers"],"params" : {"fold_id": 0}},
-                {"in_sections" : ["do-pairs/oracle"],"params" : {"fold_id": -1}},
-                {"in_sections": ["do-pairs/dataset"],"params": { "compose_man" : "config/snippets/datasets/centr_and_weights.json" }}
+                {"in_sections" : ["explainers"],"params": {"fold_id": 0}},
+                {"in_sections" : ["do-pairs/oracle"],"params": {"fold_id": -1}},
+                {"in_sections": ["do-pairs/dataset"],"params": { "compose_man": "config/snippets/datasets/centr_and_weights.json" }}
             ]
         }
     },
 ```
-
+### The propagate mechanism
+TODO
 
 
 
@@ -173,3 +174,5 @@ This section contains the declarations of the paths that will be used by the fra
 
 ## Relationships among Sections
 As is possible to notice, almost all the sections define a list of objects. Thus, hereafter, we discuss the fundamental relationships that exist among them.
+The two main ones are the relationships that exist between do-pairs and the explainers and between the do-pairs-explainers triplets and the metrics. 
+Let's start discussing the relationships by formally defining the involved objects. Let be $DO$, the set of the do-pairs, and let be $E$, the set of the explainers, while $M$ will be the set of evaluation metrics.
