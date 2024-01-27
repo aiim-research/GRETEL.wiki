@@ -51,11 +51,11 @@ Note also that the logic of the **evaluation_metrics and store_paths** sections 
 
 ## do-pairs section
 
-## do-pairs section
+## explainers section
 
-## do-pairs section
+## evaluation_metrics section
 
-## do-pairs section
+## store_paths section
 
 
 ## Relationships among Sections
