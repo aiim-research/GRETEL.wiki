@@ -16,7 +16,7 @@ And then run the docker image.
 docker run --rm -it gretelxai/gretel:tag-latest
 ```
 
-To achieve a full development scenario, we recommend first cloning the GRETEL repo and then binding one of the docker images to the local file system copy of the GRETEL repo.
+To achieve a full development scenario, we recommend first cloning the [GRETEL repository](https://github.com/aiim-research/GRETEL.git) and then binding one of the docker images to the local file system copy of the GRETEL repo.
 
 ```
 docker run --rm -it -v full_path_to_local_repo_folder:/home/scientist/gretel gretelxai/gretel:tag-latest
@@ -24,7 +24,7 @@ docker run --rm -it -v full_path_to_local_repo_folder:/home/scientist/gretel gre
 
 
 ## Prepare Local the environment
-Contrary to the fast solution (docker image), we suggest creating your own local environment and using the latest version available in the [repository]() to have access to the full GRETEL's potential. Thus, you can proceed by creating a (CONDA) environment in the following way (referring also to the script launchers/env_install.sh):
+Contrary to the fast solution (docker image), we suggest creating your own local environment and using the latest version available in the [repository](https://github.com/aiim-research/GRETEL.git) to have access to the full GRETEL's potential. Thus, you can proceed by creating a (CONDA) environment in the following way (referring also to the script launchers/env_install.sh):
 ```console
 conda update -n base -c defaults conda -y
 conda create -n GRTL python=3.9 -y
