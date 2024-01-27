@@ -11,7 +11,7 @@ The components that must be used are declared through the following mandatory se
 
 Note that sections reported above must be considered reserved keywords at the root level of the configuration; on the other hand, they can be reordered as per your preference. 
 
-Hereafter, a sketch of the configuration is reported for having a broad picture. Note that the datasets, oracles, and explainers objects are denoted by ```json { ... }``` for readability.
+Hereafter, a sketch of the configuration is reported for having a broad picture. Note that objects/nested-json-nodes are denoted by ```json { ... }``` for readability.
 
 ```json
 {  
@@ -21,29 +21,42 @@ Hereafter, a sketch of the configuration is reported for having a broad picture.
     },
     "do-pairs": [
         {"dataset" : { ... }, "oracle": { ... }},
-        {"dataset" : { ... }, "oracle": { ... }},
+        .
+        .
         {"dataset" : { ... }, "oracle": { ... }},
     ],
     "explainers": [
         { ... },
-        { ... },
+        .
+        .
         { ... } 
     ],
-    "evaluation_metrics": [
-        {"name": "runtime", "parameters": {}},
-        {"name": "graph_edit_distance", "parameters": {}},
-        {"name": "oracle_calls", "parameters": {}},
-        {"name": "correctness", "parameters": {}}
+    "evaluation_metrics": [ 
+        { ... },
+        .
+        .
+        { ... }  
     ],
-    "store_paths": [
-        {"name": "dataset_store_path", "address": "./data/cache/datasets/"},        
-        {"name": "oracle_store_path", "address": "./data/cache/oracles/"},
-        {"name": "embedder_store_path", "address": "./data/cache/oracles/"},
-        {"name": "explainer_store_path", "address": "./data/cache/explainers/"},        
-        {"name": "log_store_path", "address": "./output/logs/"},
-        {"name": "output_store_path", "address": "./output/results/"}
+    "store_paths": [ 
+        { ... },
+        .
+        .
+        { ... } 
     ]
 }
 ```
+Note also that the logic of the **evaluation_metrics and store_paths** sections are still the same as the previous version of GRETEL (1) and, for this reason, they are slightly inconsistent (in terms of naming and initialization mechanism) with the current logic of GRETEL 2.
 
-As is possible to notice, almost all the sections define a list of objects. Thus, hereafter we discuss the relationships that exist among them.
+## experiment section
+
+## do-pairs section
+
+## do-pairs section
+
+## do-pairs section
+
+## do-pairs section
+
+
+## Relationships among Sections
+As is possible to notice, almost all the sections define a list of objects. Thus, hereafter, we discuss the fundamental relationships that exist among them.
