@@ -47,14 +47,18 @@ Hereafter, a sketch of the configuration is reported for having a broad picture.
 ```
 Note also that the logic of the **evaluation_metrics and store_paths** sections are still the same as the previous version of GRETEL (1) and, for this reason, they are slightly inconsistent (in terms of naming and initialization mechanism) with the current logic of GRETEL 2.
 
+## Configuration of an object
+GRETEL v2 configuration mechanism enables the configuration and the instantiation of the Python object directly from the JSON snippet. Each object 
+
 ## experiment section
 
 ## do-pairs section
-
+This section contains the list of dataset-oracle pairs (do-pairs in short). Each do pair must contain two objects: a *dataset* and *oracle*.
+Both the *dataset* and the *oracle* must follow the objects' normal configuration structure (see here); as explained before, each object can be deeply configured locally, including its nested objects that are not necessarily implemented in GRETEL as for example of the Torch optimizer. Note that the necessity of entangling the dataset and the oracle is a natural choice since even if the oracle might have similar architecture, it will defer in its weights and potentially hyperparameters from one dataset to another. 
 
 ```json
 "do-pairs": [{
-        "dataset" : {
+        "dataset": {
             "class": "src.dataset.dataset_base.Dataset",
             "parameters": {
                 "generator": {
@@ -90,6 +94,23 @@ Note also that the logic of the **evaluation_metrics and store_paths** sections 
 ```
 
 ## explainers section
+This section contains the list of explainers that must be evaluated. This list contains the explainer objects that must be instantiated and declared following the objects' normal configuration structure (see here). As previously stated, each object can be deeply configured locally, including its nested objects that are not necessarily implemented in GRETEL, as in the case of the Torch optimizer, for example, for some trainable explainer. It follows for completeness the relative snippet:
+
+```json
+
+    "explainers": [
+        {"class": "src.explainer.heuristic.obs.ObliviousBidirectionalSearchExplainer","parameters":{}},
+        {"class": "src.explainer.search.i_rand.IRandExplainer", "parameters": {"p": 0.01, "t": 3}},
+        {"class": "src.explainer.generative.cf2.CF2Explainer","parameters":{"epochs": 50, "batch_size_ratio": 0.2, "lr" : 0.02, "alpha" : 0.7, "lam" : 20, "gamma" : 0.9}},       
+        {"class": "src.explainer.generative.clear.CLEARExplainer","parameters":{ "epochs": 100, "lr": 0.01, "lambda_cfe": 0.1, "alpha": 0.4, "batch_size_ratio": 0.15 }},
+        {"class": "src.explainer.generative.rsgg.RSGG",
+        "parameters": {"epochs": 150,
+            "models": [{"class": "src.explainer.generative.gans.graph.model.GAN","parameters": {"discriminator": {"class": "src.explainer.generative.gans.graph.discriminators.TopKPoolingDiscriminator","parameters": {}}}}]
+            }
+        }        
+    ]
+
+```
 
 ## evaluation_metrics section
 This section contains the list of the metrics that will be used at evaluation time. It is worth noticing, as previously stated that this part of GRETEL is inherited from V1 and has not been updated yet. For this reason, it is not aligned with the current configuration philosophy, and the keywords, such as the *"runtime"* one, are fixed.
