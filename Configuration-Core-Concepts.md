@@ -54,9 +54,9 @@ Note also that the logic of the **evaluation_metrics and store_paths** sections 
 ## explainers section
 
 ## evaluation_metrics section
-This section contains just a list of metrics that will be used at evaluation time. It is worth noticing, as previously stated, that this part of GRETEL is inherited from V1 and has not been updated yet; for this reason, it is not aligned with the current configuration philosophy.
+This section contains the list of the metrics that will be used at evaluation time. It is worth noticing, as previously stated that this part of GRETEL is inherited from V1 and has not been updated yet. For this reason, it is not aligned with the current configuration philosophy, and the keywords, such as the *"runtime"* one, are fixed.
 
-Here is the full list of the currently implemented metrics as reported in the snippet available in the [config/snippets](https://raw.githubusercontent.com/aiim-research/GRETEL/main/config/snippets/default_metrics.json) folder:
+Here is the full list of the currently implemented metrics as reported in the snippet available at [config/snippets/default_metrics.json](https://github.com/aiim-research/GRETEL/blob/main/config/snippets/default_metrics.json):
 
 ```json
  {"evaluation_metrics": [ 
@@ -72,9 +72,18 @@ Here is the full list of the currently implemented metrics as reported in the sn
 
 
 ## store_paths section
+This section contains the declarations of the path that will be used by the framework. The declared names, such as *dataset_store_path*,  are fixed, but their values can be customized. Note that those paths are mainly the store paths the cache mechanism uses since each imported dataset can declare its own source folder. It is worth noticing that *log_store_path* will be produced the logs of the runtime (stdout), and in *output_store_path* will be stored the results of the evaluation (might be important to take notes of this folder for the analysts of the results). It follows the default snippet also available [config/snippets/default_store_paths.json](https://github.com/aiim-research/GRETEL/blob/main/config/snippets/default_store_paths.json):
 
-
-
+```json
+ "store_paths": [
+        {"name": "dataset_store_path", "address": "./data/cache/datasets/"},        
+        {"name": "oracle_store_path", "address": "./data/cache/oracles/"},
+        {"name": "embedder_store_path", "address": "./data/cache/oracles/"},
+        {"name": "explainer_store_path", "address": "./data/cache/explainers/"},        
+        {"name": "log_store_path", "address": "./output/logs/"},
+        {"name": "output_store_path", "address": "./output/results/"}
+    ]
+```
 
 ## Relationships among Sections
 As is possible to notice, almost all the sections define a list of objects. Thus, hereafter, we discuss the fundamental relationships that exist among them.
