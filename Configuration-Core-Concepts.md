@@ -54,6 +54,14 @@ Note also that the logic of the **evaluation_metrics and store_paths** sections 
 ## explainers section
 
 ## evaluation_metrics section
+```json
+ "evaluation_metrics": [
+        {"name": "runtime", "parameters": {}},
+        {"name": "graph_edit_distance", "parameters": {}},
+        {"name": "oracle_calls", "parameters": {}},
+        {"name": "correctness", "parameters": {}}
+    ],
+```
 
 ## store_paths section
 
