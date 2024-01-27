@@ -9,7 +9,9 @@ The components that must be used are declared through the following mandatory se
 * evaluation_metrics
 * store_paths
 
-Note that sections reported above must be considered reserved keywords at the root level of the configuration; on the other hand, they can be reordered as per your preference. Hereafter we provide a sketch of the configuration file where the 
+Note that sections reported above must be considered reserved keywords at the root level of the configuration; on the other hand, they can be reordered as per your preference. 
+
+Hereafter, a sketch of the configuration is reported for having a broad picture. Note that the datasets, oracles, and explainers objects are denoted by ```json { ... }``` for readability.
 
 ```json
 {  
@@ -43,3 +45,5 @@ Note that sections reported above must be considered reserved keywords at the ro
     ]
 }
 ```
+
+As is possible to notice, almost all the sections define a list of objects. Thus, hereafter we discuss the relationships that exist among them.
