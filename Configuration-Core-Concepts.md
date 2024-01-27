@@ -70,9 +70,8 @@ Here is the full list of the currently implemented metrics as reported in the sn
  ]}
 ```
 
-
 ## store_paths section
-This section contains the declarations of the path that will be used by the framework. The declared names, such as *dataset_store_path*,  are fixed, but their values can be customized. Note that those paths are mainly the store paths the cache mechanism uses since each imported dataset can declare its own source folder. It is worth noticing that *log_store_path* will be produced the logs of the runtime (stdout), and in *output_store_path* will be stored the results of the evaluation (might be important to take notes of this folder for the analysts of the results). It follows the default snippet also available [config/snippets/default_store_paths.json](https://github.com/aiim-research/GRETEL/blob/main/config/snippets/default_store_paths.json):
+This section contains the declarations of the paths that will be used by the framework. The declared names, such as *dataset_store_path*,  are fixed, but their values can be customized. Note that those paths are mainly the store paths the cache mechanism uses since each imported dataset can declare its own source folder. It is worth noticing that *log_store_path* will be produced the logs of the runtime (stdout), and in *output_store_path* will be stored the results of the evaluation (might be important to take notes of this folder for the analysts of the results). It follows the default snippet also available [config/snippets/default_store_paths.json](https://github.com/aiim-research/GRETEL/blob/main/config/snippets/default_store_paths.json):
 
 ```json
  "store_paths": [
