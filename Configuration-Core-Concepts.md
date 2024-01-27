@@ -48,9 +48,38 @@ Hereafter, a sketch of the configuration is reported for having a broad picture.
 Note also that the logic of the **evaluation_metrics and store_paths** sections are still the same as the previous version of GRETEL (1) and, for this reason, they are slightly inconsistent (in terms of naming and initialization mechanism) with the current logic of GRETEL 2.
 
 ## Configuration of an object
-GRETEL v2 configuration mechanism enables the configuration and the instantiation of the Python object directly from the JSON snippet. Each object 
+GRETEL v2 configuration mechanism enables the configuration and the instantiation of the Python object directly from the JSON snippet. Each object must have at least the *class* value and the named parameters that can contain on their own other object as in the following case:
+```json
+  "class": "src.dataset.dataset_base.Dataset",
+            "parameters": {
+                "generator": {
+                    "class": "src.dataset.generators.treecycles_rand.TreeCyclesRand", 
+                    "parameters": { "num_instances": 128, "num_nodes_per_instance": 32, "ratio_nodes_in_cycles": 0.2}
+                }
+            } 
+```
+
+Note that the class is its full name, including all its packages.
 
 ## experiment section
+The experiment section is needed to declare some global variables as the *scope* and special mechanisms that we will discuss later. The scope will be used to group (in the same folder) the results that come from different runs and configurations. If they results share the same scope, they live in the same directory in the declared *output_store_path*.
+
+```json
+"experiment": {
+        "scope": "examples_configs",
+        "parameters": {
+            "lock_release_tout":120,
+            "propagate":[
+                {"in_sections" : ["explainers"],"params" : {"fold_id": 0}},
+                {"in_sections" : ["do-pairs/oracle"],"params" : {"fold_id": -1}},
+                {"in_sections": ["do-pairs/dataset"],"params": { "compose_man" : "config/snippets/datasets/centr_and_weights.json" }}
+            ]
+        }
+    },
+```
+
+
+
 
 ## do-pairs section
 This section contains the list of dataset-oracle pairs (do-pairs in short). Each do pair must contain two objects: a *dataset* and *oracle*.
@@ -109,7 +138,6 @@ This section contains the list of explainers that must be evaluated. This list c
             }
         }        
     ]
-
 ```
 
 ## evaluation_metrics section
