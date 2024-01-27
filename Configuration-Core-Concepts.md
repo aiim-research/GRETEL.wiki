@@ -51,6 +51,44 @@ Note also that the logic of the **evaluation_metrics and store_paths** sections 
 
 ## do-pairs section
 
+
+```json
+"do-pairs": [{
+        "dataset" : {
+            "class": "src.dataset.dataset_base.Dataset",
+            "parameters": {
+                "generator": {
+                    "class": "src.dataset.generators.treecycles_rand.TreeCyclesRand", 
+                    "parameters": { "num_instances": 128, "num_nodes_per_instance": 32, "ratio_nodes_in_cycles": 0.2}
+                }
+            } 
+        },
+        "oracle": {
+            "class": "src.oracle.nn.torch.OracleTorch",
+            "parameters": {
+                "epochs": 200,
+                "batch_size": 32,
+                "optimizer": {
+                    "class": "torch.optim.RMSprop",
+                    "parameters": {
+                        "lr":0.01                
+                    }
+                  },
+                "loss_fn": {
+                    "class": "torch.nn.CrossEntropyLoss",
+                    "parameters": {     
+                      "reduction": "mean"
+                    }
+                  },
+                "model": { 
+                  "class": "src.oracle.nn.gcn.DownstreamGCN",
+                  "parameters": {"num_conv_layers":3,"num_dense_layers":1,"conv_booster":2,"linear_decay":1.8}
+              } 
+            }   
+        }
+    }],
+```
+
 ## explainers section
 
 ## evaluation_metrics section
