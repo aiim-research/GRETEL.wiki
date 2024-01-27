@@ -84,7 +84,7 @@ TODO
 
 ## do-pairs section
 This section contains the list of dataset-oracle pairs (do-pairs in short). Each do pair must contain two objects: a *dataset* and *oracle*.
-Both the *dataset* and the *oracle* must follow the objects' normal configuration structure (see here); as explained before, each object can be deeply configured locally, including its nested objects that are not necessarily implemented in GRETEL as for example of the Torch optimizer. Note that the necessity of entangling the dataset and the oracle is a natural choice since even if the oracle might have similar architecture, it will defer in its weights and potentially hyperparameters from one dataset to another. 
+Both the *dataset* and the *oracle* must follow the objects' normal configuration structure (see [here](#configuration-of-an-object)); as explained before, each object can be deeply configured locally, including its nested objects that are not necessarily implemented in GRETEL as for example of the Torch optimizer. Note that the necessity of entangling the dataset and the oracle is a natural choice since even if the oracle might have similar architecture, it will defer in its weights and potentially hyperparameters from one dataset to another. 
 
 ```json
 "do-pairs": [{
@@ -124,7 +124,7 @@ Both the *dataset* and the *oracle* must follow the objects' normal configuratio
 ```
 
 ## explainers section
-This section contains the list of explainers that must be evaluated. This list contains the explainer objects that must be instantiated and declared following the objects' normal configuration structure (see here). As previously stated, each object can be deeply configured locally, including its nested objects that are not necessarily implemented in GRETEL, as in the case of the Torch optimizer, for example, for some trainable explainer. It follows for completeness the relative snippet:
+This section contains the list of explainers that must be evaluated. This list contains the explainer objects that must be instantiated and declared following the objects' normal configuration structure (see [here](#configuration-of-an-object)). As previously stated, each object can be deeply configured locally, including its nested objects that are not necessarily implemented in GRETEL, as in the case of the Torch optimizer, for example, for some trainable explainer. It follows for completeness the relative snippet:
 
 ```json
 
@@ -159,7 +159,7 @@ Here is the full list of the currently implemented metrics as reported in the sn
 ```
 
 ## store_paths section
-This section contains the declarations of the paths that will be used by the framework. The declared names, such as *dataset_store_path*,  are fixed, but their values can be customized. Note that those paths are mainly the store paths the cache mechanism uses since each imported dataset can declare its own source folder. It is worth noticing that *log_store_path* will be produced the logs of the runtime (stdout), and in *output_store_path* will be stored the results of the evaluation (might be important to take notes of this folder for the analysts of the results). It follows the default snippet also available [config/snippets/default_store_paths.json](https://github.com/aiim-research/GRETEL/blob/main/config/snippets/default_store_paths.json):
+This section contains the declarations of the paths that will be used by the framework. The declared names, such as *dataset_store_path*,  are fixed, but their values can be customized. Note that those paths are mainly the store paths the cache mechanism uses since each imported dataset can declare its own source folder. It is worth noticing that *log_store_path* will be produced the logs of the runtime (stdout), and in *output_store_path* will be stored the results of the evaluation (it might be important to take notes of this folder for the analysts of the results). It follows the default snippet also available [config/snippets/default_store_paths.json](https://github.com/aiim-research/GRETEL/blob/main/config/snippets/default_store_paths.json):
 
 ```json
  "store_paths": [
@@ -178,4 +178,4 @@ The two main ones are the relationships that exist between do-pairs and the expl
 Let's start discussing the relationships by formally defining the involved objects:
 
 Let be $DO$, the set of the do-pairs, and let be $E$, the set of the explainers, while $M$ will be the set of evaluation metrics.
-In memory will be created the set of triplets $T$ defined as the cartesian product between  $DO \times E$. The evaluation will be performed accordingly to the following schema $\forall t \in T \forall m in M$. Note that this built-in feature allows you to perform all the needed experiments in a compact way without losing the possibility of detailed controls. Note in case of incompatibility among some do-pair and certain explainers (e.g., specialized datasets/domains/explainers); it is suggested to split the configuration into two different ones. Keep in mind that if the scope is the same, all the results will be available in the same folder. Referring also to the compose mechanism for a more robust organization of them.
+In memory will be created the set of triplets $T$ defined as the cartesian product between  $DO \times E$. The evaluation will be performed accordingly to the following schema $\forall t \in T \forall m in M$. Note that this built-in feature allows you to perform all the needed experiments in a compact way without losing the possibility of detailed controls. Note in case of incompatibility among some do-pair and certain explainers (e.g., specialized datasets/domains/explainers); it is suggested to split the configuration into two different ones. Keep in mind that if the scope is the same, all the results will be available in the same folder. Look also to the compose mechanism for a more robust organization of them.
