@@ -210,4 +210,68 @@ Lastly, it must be noted that it is also possible to use the *compose* mechanism
 ## All in One Example
 TODO
 ### Full version
+```json
+{  
+    "experiment": {
+        "scope": "examples_configs",
+        "parameters": {
+            "lock_release_tout":120,
+            "propagate":[
+                {"in_sections" : ["explainers"], "params": {"fold_id": 0}},
+                {"in_sections" : ["do-pairs/oracle"], "params": {"fold_id": -1}},
+                {"in_sections": ["do-pairs/dataset"], "params": { "compose_man": "config/snippets/datasets/centr_and_weights.json" }}
+            ]
+        }
+    },
+
+    "do-pairs":[ {
+        "dataset": {
+            "class": "src.dataset.dataset_base.Dataset",
+            "parameters": {
+                "generator": {
+                    "class": "src.dataset.generators.bbbp.BBBP",
+                    "parameters": {
+                        "data_dir": "data/datasets/bbbp/",
+                        "data_file_name": "BBBP.csv",
+                        "data_label_name": "p_np"
+                    }
+                }
+            }
+        },
+        "oracle": {
+            "class": "src.oracle.tabulars.svm.SVMOracle",           
+            "parameters": {
+                "embedder": {
+                    "class": "src.embedder.molecule.model.RDKFingerprintEmbedder", 
+                    "parameters": {}
+                },
+                "model": {  "parameters": {} }            
+        } 
+    }
+} ],
+    "explainers": [{"class": "src.explainer.search.dces.DCESExplainer", "parameters": {"fold_id": 0}}],
+    "compose_mes" : "config/snippets/default_metrics.json",
+    "compose_strs" : "config/snippets/default_store_paths.json"
+}
+```
 ### Composed version
+```json
+{  
+    "experiment": {
+        "scope": "examples_configs",
+        "parameters": {
+            "lock_release_tout":120,
+            "propagate":[
+                {"in_sections" : ["explainers"], "params": {"fold_id": 0}},
+                {"in_sections" : ["do-pairs/oracle"], "params": {"fold_id": -1}},
+                {"in_sections": ["do-pairs/dataset"], "params": { "compose_man": "config/snippets/datasets/centr_and_weights.json" }}
+            ]
+        }
+    },
+
+    "do-pairs":[ {"compose_bbbp_svm" : "config/snippets/do-pairs/BBBP_SVM-MOL.json"} ],
+    "explainers": [{"class": "src.explainer.search.dces.DCESExplainer"}],
+    "compose_mes" : "config/snippets/default_metrics.json",
+    "compose_strs" : "config/snippets/default_store_paths.json"
+}
+```
