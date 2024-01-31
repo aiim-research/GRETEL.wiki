@@ -270,7 +270,7 @@ Hereafter, we provide as an example a full configuration within its counterpart 
     ]
 }
 ```
-### Composed version
+### The version using compose/propagate
 ```json
 {  
     "experiment": {
