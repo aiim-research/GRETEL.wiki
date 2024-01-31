@@ -188,7 +188,24 @@ Moreover, splitting the configuration into two different ones is suggested in ca
 Keep in mind that if the scope is the same, all the results will be available in the same folder. Look also to the compose mechanism for a more robust and compact organization of configurations.
 
 ## Compose mechanism
-TODO
+This mechanism allows to replace(include) the declared configuration in place of the ***compose*** object.
+Any compose object must start with the prefix *compose_* and specify the path where the configuration snippet can be found, in the following example:
+```json
+"compose_man": "config/snippets/datasets/centr_and_weights.json" }
+```
+The replaced object must be a valid JSON object as follows:
+```json
+{
+    "manipulators": [
+    { "class": "src.dataset.manipulators.centralities.NodeCentrality", "parameters": {} },
+    { "class": "src.dataset.manipulators.weights.EdgeWeights", "parameters": {} }       
+    ]    
+}
+```
+Note that it will be in the user's charge not to declare two *compose_* objects in the same level of the JSON with the same identifier.
+
+The *compose* and the *propagate* are the two most powerful helper mechanisms that can be leveraged properly to reuse and configure your experiment. It is allowed to include one of the two in the other: e.g.,  you can have a *compose* that includes the *propagate* object,  and/or you can have a *propagate* that uses one (or more) *compose* in its properties.
+Lastly, it must be noted that it is also possible to use the *compose* mechanism in a nested way: one snippet file can *compose* other snippets, and so on.
 
 ## All in One Example
 TODO
