@@ -209,11 +209,11 @@ Lastly, it must be noted that it is also possible to use the *compose* mechanism
 
 ## All in One Example
 Hereafter, we provide as an example a full configuration within its counterpart obtained by using both the *propagate* and *compose* mechanisms. We leave it to the audience to take a look at the included files (that can be reused in other configurations):
-* config/snippets/datasets/centr_and_weights.json
+* [config/snippets/datasets/centr_and_weights.json](https://github.com/aiim-research/GRETEL/blob/main/config/snippets/datasets/centr_and_weights.json)
 * [config/snippets/do-pairs/BBBP_SVM-MOL.json](https://github.com/aiim-research/GRETEL/blob/main/config/snippets/do-pairs/BBBP_SVM-MOL.json)
   * and the nested [config/snippets/datasets/BBBP.json](https://github.com/aiim-research/GRETEL/blob/main/config/snippets/datasets/BBBP.json)
-* config/snippets/default_metrics.json
-* config/snippets/default_store_paths.json
+* [config/snippets/default_metrics.json](https://github.com/aiim-research/GRETEL/blob/main/config/snippets/default_metrics.json)
+* [config/snippets/default_store_paths.json](https://github.com/aiim-research/GRETEL/blob/main/config/snippets/default_store_paths.json)
 ### Full version
 ```json
 {  
