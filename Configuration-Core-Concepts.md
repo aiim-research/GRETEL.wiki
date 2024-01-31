@@ -188,10 +188,10 @@ Moreover, splitting the configuration into two different ones is suggested in ca
 Keep in mind that if the scope is the same, all the results will be available in the same folder. Look also to the compose mechanism for a more robust and compact organization of configurations.
 
 ## Compose mechanism
-This mechanism allows to replace(include) the declared configuration in place of the ***compose*** object.
+This mechanism allows to replace(include) the declared configuration snippet in place of the ***compose*** object.
 Any compose object must start with the prefix *compose_* and specify the path where the configuration snippet can be found, in the following example:
 ```json
-"compose_man": "config/snippets/datasets/centr_and_weights.json" }
+"compose_man": "config/snippets/datasets/centr_and_weights.json"
 ```
 The replaced object must be a valid JSON object as follows:
 ```json
