@@ -204,26 +204,19 @@ The replaced object must be a valid JSON object as follows:
 ```
 Note that it will be in the user's charge not to declare two *compose_* objects in the same level of the JSON with the same identifier.
 
-The *compose* and the *propagate* are the two most powerful helper mechanisms that can be leveraged properly to reuse and configure your experiment. It is allowed to include one of the two in the other: e.g.,  you can have a *compose* that includes the *propagate* object,  and/or you can have a *propagate* that uses one (or more) *compose* in its properties.
+The *compose* and the *propagate* are the two most powerful helper mechanisms that can be leveraged properly to reuse and configure your experiment. It is allowed to include one of the two in the other. E.g., you can have a *compose* that includes the *propagate* object,  and/or you can have a *propagate* that uses one (or more) *compose* in its properties.
 Lastly, it must be noted that it is also possible to use the *compose* mechanism in a nested way: one snippet file can *compose* other snippets, and so on.
 
 ## All in One Example
-TODO
+Hereafter, we provide as an example a full configuration within its counterpart obtained by using both the *propagate* and *compose* mechanisms. We leave it to the audience to take a look at the included files (that can be reused in other configurations):
+* config/snippets/datasets/centr_and_weights.json
 ### Full version
 ```json
 {  
     "experiment": {
         "scope": "examples_configs",
-        "parameters": {
-            "lock_release_tout":120,
-            "propagate":[
-                {"in_sections" : ["explainers"], "params": {"fold_id": 0}},
-                {"in_sections" : ["do-pairs/oracle"], "params": {"fold_id": -1}},
-                {"in_sections": ["do-pairs/dataset"], "params": { "compose_man": "config/snippets/datasets/centr_and_weights.json" }}
-            ]
-        }
+        "parameters": {"lock_release_tout":120}
     },
-
     "do-pairs":[ {
         "dataset": {
             "class": "src.dataset.dataset_base.Dataset",
@@ -235,23 +228,42 @@ TODO
                         "data_file_name": "BBBP.csv",
                         "data_label_name": "p_np"
                     }
-                }
+                },
+                "manipulators": [
+                    { "class": "src.n_dataset.manipulators.centralities.NodeCentrality", "parameters": {} },
+                    { "class": "src.n_dataset.manipulators.weights.EdgeWeights", "parameters": {} }       
+                ] 
             }
         },
         "oracle": {
             "class": "src.oracle.tabulars.svm.SVMOracle",           
             "parameters": {
+                "fold_id": -1,
                 "embedder": {
                     "class": "src.embedder.molecule.model.RDKFingerprintEmbedder", 
                     "parameters": {}
                 },
                 "model": {  "parameters": {} }            
-        } 
-    }
-} ],
+            } 
+        }   
+    } ],
     "explainers": [{"class": "src.explainer.search.dces.DCESExplainer", "parameters": {"fold_id": 0}}],
-    "compose_mes" : "config/snippets/default_metrics.json",
-    "compose_strs" : "config/snippets/default_store_paths.json"
+    "evaluation_metrics": [ 
+        {"name": "graph_edit_distance", "parameters": {}},
+        {"name": "oracle_calls", "parameters": {}},
+        {"name": "correctness", "parameters": {}},
+        {"name": "sparsity", "parameters": {}},
+        {"name": "fidelity", "parameters": {}},
+        {"name": "oracle_accuracy", "parameters": {}}
+    ],
+    "store_paths": [
+        {"name": "n_dataset_store_path", "address": "./data/cache/datasets/"},        
+        {"name": "oracle_store_path", "address": "./data/cache/oracles/"},
+        {"name": "embedder_store_path", "address": "./data/cache/oracles/"},
+        {"name": "explainer_store_path", "address": "./data/cache/explainers/"},        
+        {"name": "log_store_path", "address": "./output/logs/"},
+        {"name": "output_store_path", "address": "./output/"}
+    ]
 }
 ```
 ### Composed version
